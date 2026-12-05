@@ -40,10 +40,104 @@
       <h1>Release notes</h1>
       <p class="lede">Newest first. Each new MeshCore One Stop build, and each new C.B.H.B. firmware build, gets an entry on this page. Downloads are on the <a href="meshcore-one-stop.html">One Stop</a> and <a href="firmware.html">firmware</a> pages. To build a node that uses these features, see <a href="guides/build-solar-logging-node.html">Build a Solar Logging Node</a> and <a href="guides/set-up-camp-mode.html">Set up Camp Mode</a>.</p>
 
+      <section class="release" id="one-stop-99-1-8">
+        <h2>One Stop 99.1.8</h2>
+        <p class="meta">November 14, 2026 · Android sideload · test build</p>
+        <p>This build has not been tested on radio hardware yet. It uses the same signing key as 99.1.7, so it installs over 99.1.7. Going to or from 99.1.6 or 99.1.5 still needs an uninstall first. Uninstalling clears saved devices, which you will have to add again.</p>
+        <ul class="plain">
+          <li>Settings &gt; Room and node, for companion+room firmware jp.croom2. The screen appears locally when the connected firmware is jp.croom*, and remotely after an admin login on a room contact.</li>
+          <li>Locally it covers every room field, radio, TX power, name, position, clock sync, adverts, reboot, battery, repeat, logger, solar, and the low-voltage cutoff.</li>
+          <li>Remotely it covers the same settings after you press Read settings. Radio and power saves ask first, because a mismatch drops the link.</li>
+          <li>Keeps the Repeat (Camp Mode) switch and the remote logger and solar tools from 99.1.7.</li>
+        </ul>
+        <p>File: MeshCore-One-Stop-99.1.8.apk<br>SHA-256: 39c62db04868571830ec54348c75ebc864d3729038bab4abe80f68a8550d6058<br>Size: 97,984,722 bytes (about 93 MB)</p>
+        <p><a href="https://github.com/thescrawler/cbhb/releases/download/onestop-v99.1.8/MeshCore-One-Stop-99.1.8.apk">Download One Stop 99.1.8</a> · <a href="meshcore-one-stop.html#previous-versions">Previous versions</a></p>
+      </section>
+
+      <section class="release" id="firmware-jp-lvc5">
+        <h2>Firmware v1.18.0-jp.lvc5, Heltec T096 and Heltec T114</h2>
+        <p class="meta">November 23, 2026 · repeater and companion · Heltec T096 and Heltec T114 · test build</p>
+        <p>Based on upstream MeshCore v1.18.0. Current images for the Heltec T096 repeater and the Heltec T114 repeater and BLE companion. These builds have not been tested on radio hardware yet. Use only the file named for your board. A separate change report was not written; the notes below follow the C.B.H.B. Drive index.</p>
+        <ul class="plain">
+          <li>Fixes the dead-battery hang and latch, and adds USB wake on the T096 and T114.</li>
+          <li>Builds on the lvc line: watchdog, data logger, solar sampling, and low-voltage cutoff (cutoff 3.40 V, restart 3.70 V).</li>
+          <li>Each role has a UF2 for USB drag-and-drop and a Bluetooth DFU zip for the MeshCore web flasher or a phone DFU app.</li>
+        </ul>
+        <p>T096 repeater UF2: heltec_t096_repeater-v1.18.0-jp.lvc5.uf2, SHA-256 3036c2ce82b8808166eb59faa6cae6989fd630cd5dc29bb7279b06b00783e7a6<br>
+        T096 repeater zip: heltec_t096_repeater-v1.18.0-jp.lvc5.zip, SHA-256 1b1d6e99ddb3b7010bf09c1d8cf5af67ad938dabe4b979fc3e73b75b7a13502e<br>
+        T114 companion UF2: heltec_t114_companion_ble-v1.18.0-jp.lvc5.uf2, SHA-256 0a29f82359a0b39bb528c2d6d17dbd107042f6377eb2a3ba552423a18b56745a<br>
+        T114 companion zip: heltec_t114_companion_ble-v1.18.0-jp.lvc5.zip, SHA-256 54208768280140303b1efb99463a47fbf82e8d561be171499957d0e5a24739d2<br>
+        T114 repeater UF2: heltec_t114_repeater-v1.18.0-jp.lvc5.uf2, SHA-256 4db2b7e0fa1c89c84e544658594be44948babd2f07dbed425f21d87dd960f2cd<br>
+        T114 repeater zip: heltec_t114_repeater-v1.18.0-jp.lvc5.zip, SHA-256 02517aec6979416c59d2151ea3b80872b5f65c48312cd7842a64d5f939ac95d6</p>
+        <p><a href="firmware.html#jp-lvc5-t096">Downloads on the firmware page</a></p>
+      </section>
+
+      <section class="release" id="firmware-jp-lvc5d0">
+        <h2>Firmware v1.18.0-jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</h2>
+        <p class="meta">November 23, 2026 · repeater and companion · Seeed XIAO nRF52840 + Wio-SX1262 · test build</p>
+        <p>Based on upstream MeshCore v1.18.0. Current everyday repeater and BLE companion images for the Seeed XIAO nRF52840 + Wio-SX1262. lvc5d0 is the XIAO build of the lvc5 line. These builds have not been tested on radio hardware yet. A separate change report was not written; the notes below follow the C.B.H.B. Drive index.</p>
+        <ul class="plain">
+          <li>Fixes the dead-battery hang and latch.</li>
+          <li>Builds on the lvc line: watchdog, data logger, solar sampling, and low-voltage cutoff.</li>
+          <li>For Camp Mode (repeat) on this board, keep using the jp.crep1 companion+repeat file.</li>
+        </ul>
+        <p>Companion UF2: xiao_nrf52_companion_ble-v1.18.0-jp.lvc5d0.uf2, SHA-256 0e325a534f8475257dd0eecedca75e6877b92a81798abb26d9f9898f1ccf37ae<br>
+        Companion zip: xiao_nrf52_companion_ble-v1.18.0-jp.lvc5d0.zip, SHA-256 f4bd981f198c90bf0275c08772ad01780889f638c23673c260eebf94f20a807c<br>
+        Repeater UF2: xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.uf2, SHA-256 55ce9af7c1baa558ea356051983dcdd9adddd2c951d8720ff7a3a05bf60ece3f<br>
+        Repeater zip: xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.zip, SHA-256 746f8f442c6f74756bd90155d2bb2a935bd073eb34845a3d05e31d3965cf207a</p>
+        <p><a href="firmware.html#jp-lvc5d0-xiao-r">Downloads on the firmware page</a></p>
+      </section>
+
+      <section class="release" id="firmware-jp-lvc2">
+        <h2>Firmware v1.18.0-jp.lvc2</h2>
+        <p class="meta">November 21, 2026 · repeater · Seeed XIAO nRF52840 + Wio-SX1262, RAK4631 WisBlock, and Heltec T096 · test build</p>
+        <p>The dead-battery brick fix. It replaces jp.lvc1. This is still the current repeater for the RAK4631 WisBlock. For the XIAO and the T096, later builds are jp.lvc5d0 and jp.lvc5, and these files are kept for rollback. These builds have not been tested on radio hardware yet.</p>
+        <ul class="plain">
+          <li>Restores the stock boot lock so the chip does not open or write the filesystem when the cell is too low and USB is not plugged in.</li>
+          <li>Does not write preferences or the data log while the cell is under 3.70 V.</li>
+          <li>Stores the sleep flag outside flash, and writes the cutoff log row only after the cell has recovered.</li>
+          <li>First C.B.H.B. repeater images to ship a Bluetooth DFU zip for the MeshCore web flasher.</li>
+        </ul>
+        <p><a href="firmware.html#jp-lvc2-rak">Downloads on the firmware page</a></p>
+      </section>
+
+      <section class="release" id="firmware-jp-croom2">
+        <h2>Firmware v1.18.0-jp.croom2, RAK4631 WisBlock</h2>
+        <p class="meta">November 14, 2026 · companion+room · RAK4631 WisBlock · test build</p>
+        <p>Based on upstream MeshCore v1.18.0. This file is only for the RAK4631 WisBlock (RAK19003 base). It has not been tested on radio hardware yet. Use One Stop 99.1.8 for the Room and node settings screen.</p>
+        <ul class="plain">
+          <li>Builds on jp.croom1: BLE companion with a room server on a second identity. The room is off by default; turn it on with <code>set room on</code>.</li>
+          <li>Adds companion commands to read and write all room settings and the low-voltage cutoff, and a remote admin CLI over the mesh after a room admin login.</li>
+          <li>Includes the lvc1 low-voltage cutoff, which is skipped on USB power. Erase, rebuild, and a new room key stay on the USB console on purpose.</li>
+          <li>The room admin password starts as <code>password</code>. Change it before you use the room.</li>
+        </ul>
+        <p>File: rak4631_companion_room_ble-v1.18.0-jp.croom2.uf2<br>SHA-256: 23b357e78a964b7275a40e5bfd93dde2de2a052e9e6d903baea5f1cd748a3950<br>Size: 973,312 bytes (about 950 KB)</p>
+        <p><a href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.croom2/rak4631_companion_room_ble-v1.18.0-jp.croom2.uf2">Download jp.croom2 for RAK4631 WisBlock</a></p>
+      </section>
+
+      <section class="release" id="firmware-jp-lvc4d0">
+        <h2>Firmware v1.18.0-jp.lvc4d0, Seeed XIAO nRF52840 + Wio-SX1262</h2>
+        <p class="meta">November 22, 2026 · repeater and companion · Seeed XIAO nRF52840 + Wio-SX1262 · test build · rollback</p>
+        <p>Earlier XIAO images, kept for rollback from jp.lvc5d0. No separate change report was written for this build. These files have not been tested on radio hardware yet. Downloads are on the <a href="firmware.html#jp-lvc4d0-xiao-r">firmware page</a>.</p>
+      </section>
+
+      <section class="release" id="firmware-jp-lvc3r">
+        <h2>Firmware v1.18.0-jp.lvc3r, Heltec T114</h2>
+        <p class="meta">November 22, 2026 · companion · Heltec T114 · test build · rollback</p>
+        <p>A revision of jp.lvc3 for the T114 companion, kept for rollback from jp.lvc5. No separate change report was written for this build. This file has not been tested on radio hardware yet. Downloads are on the <a href="firmware.html#jp-lvc3r-t114-c">firmware page</a>.</p>
+      </section>
+
+      <section class="release" id="firmware-jp-lvc3">
+        <h2>Firmware v1.18.0-jp.lvc3, Heltec T096 and Heltec T114</h2>
+        <p class="meta">November 22, 2026 · repeater and companion · Heltec T096 and Heltec T114 · test build · rollback</p>
+        <p>Earlier T096 repeater and T114 repeater and companion images, kept for rollback from jp.lvc5. No separate change report was written for this build. These files have not been tested on radio hardware yet. Downloads are on the <a href="firmware.html#jp-lvc3-t096">firmware page</a>.</p>
+      </section>
+
+
       <section class="release" id="one-stop-99-1-7">
         <h2>One Stop 99.1.7</h2>
         <p class="meta">November 13, 2026 · Android sideload · test build</p>
-        <p>This build has not been tested on radio hardware yet. It is signed with a new key, so uninstall the old One Stop first, then install this file. Uninstalling clears saved devices, which you will have to add again.</p>
+        <p>Previous sideload build, kept for rollback from 99.1.8. This build has not been tested on radio hardware yet. It uses the same signing key as 99.1.8. Going to or from 99.1.6 or 99.1.5 still needs an uninstall first. Uninstalling clears saved devices, which you will have to add again.</p>
         <ul class="plain">
           <li>Repeat (Camp Mode) switch, for companion firmware jp.crep1.</li>
           <li>Remote logger and solar on/off, plus a data log viewer with a chart and CSV export, for repeater firmware jp.wdt2.</li>
@@ -150,7 +244,7 @@
       <section class="release" id="one-stop-99-1-6">
         <h2>One Stop 99.1.6</h2>
         <p class="meta">November 12, 2026 · Android sideload</p>
-        <p>First sideload build hosted as a download on this site. Replaced as the current build by 99.1.7 on November 13, 2026, and kept here for rollback. 99.1.7 uses a new signing key, so going between 99.1.6 and 99.1.7 either way needs an uninstall first. Uninstalling clears saved devices, which you will have to add again.</p>
+        <p>First sideload build hosted as a download on this site. Replaced as the current build by later 99.1.x sideloads, and kept here for rollback. 99.1.7 and 99.1.8 use a newer signing key, so going between 99.1.6 and those builds either way needs an uninstall first. Uninstalling clears saved devices, which you will have to add again.</p>
         <ul class="plain">
           <li>My Devices, with a phone-only display name, Request status, ping, and login.</li>
           <li>Voltage readings and a trend, plus a battery percent estimate, when you ask.</li>
@@ -178,7 +272,7 @@
       <section class="release" id="one-stop-99-1-5">
         <h2>One Stop 99.1.5</h2>
         <p class="meta">November 7, 2026 · Android sideload</p>
-        <p>Previous sideload build, kept for rollback. It uses the same signing key as 99.1.6. Going to or from 99.1.7 still needs an uninstall first, because 99.1.7 uses a new key. Uninstalling clears saved devices, which you will have to add again.</p>
+        <p>Previous sideload build, kept for rollback. It uses the same signing key as 99.1.6. Going to or from 99.1.7 or 99.1.8 still needs an uninstall first, because those builds use a newer key. Uninstalling clears saved devices, which you will have to add again.</p>
         <p><a href="https://github.com/thescrawler/cbhb/releases/download/onestop-v99.1.5/MeshCore-One-Stop-99.1.5.apk">Download One Stop 99.1.5</a></p>
       </section>
     </article>

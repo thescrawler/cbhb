@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Build a Solar Logging Node · C.B.H.B.</title>
-  <meta name="description" content="Plain-language guide to build a MeshCore solar logging node on the Seeed XIAO nRF52840 + Wio-SX1262, with an INA3221 and CN3791, running jp.wdt2 firmware and One Stop 99.1.7.">
+  <meta name="description" content="Plain-language guide to build a MeshCore solar logging node on the Seeed XIAO nRF52840 + Wio-SX1262, with an INA3221 and CN3791, running jp.lvc5d0 firmware and One Stop 99.1.8.">
   <meta name="theme-color" content="#141414">
   <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -38,10 +38,10 @@
     <article class="prose">
       <p class="eyebrow">Guide</p>
       <h1>Build a Solar Logging Node</h1>
-      <p class="lede">This is a MeshCore repeater on the Seeed XIAO nRF52840 + Wio-SX1262 that also logs battery, radio, and solar readings. It uses jp.wdt2 for that board, and One Stop 99.1.7 to show the log as a chart or a CSV file.</p>
+      <p class="lede">This is a MeshCore repeater on the Seeed XIAO nRF52840 + Wio-SX1262 that also logs battery, radio, and solar readings. It uses jp.lvc5d0 for that board, and One Stop 99.1.8 to show the log as a chart or a CSV file.</p>
       <div class="note">
         <p><strong class="lead-in">Test builds</strong></p>
-        <p>Firmware jp.wdt2 for the Seeed XIAO nRF52840 + Wio-SX1262, and One Stop 99.1.7, have not been tested on radio hardware yet. Build and bench-test on a spare Seeed XIAO nRF52840 + Wio-SX1262 first. Do not flash this to a roof node until that test is done.</p>
+        <p>Firmware jp.lvc5d0 for the Seeed XIAO nRF52840 + Wio-SX1262, and One Stop 99.1.8, have not been tested on radio hardware yet. Build and bench-test on a spare Seeed XIAO nRF52840 + Wio-SX1262 first. Do not flash this to a roof node until that test is done.</p>
       </div>
 
       <ul class="jump">
@@ -126,7 +126,7 @@
         <li><a href="../files/solar-node/solar_node_lid.stl">Lid STL</a></li>
         <li><a href="../files/solar-node/solar_node_foot.stl">Foot STL</a></li>
         <li><a href="../files/solar-node/solar_node_enclosure.scad">OpenSCAD source</a>, if you need to change the battery pocket size</li>
-        <li><a href="../files/solar-node/Solar_Monitor_Build_Sheet.pdf">Power and radio wiring build sheet (PDF)</a>. That sheet is from November 12, 2026, and names firmware jp.wdt. Use <a href="../firmware.html#jp-wdt2">jp.wdt2</a> from the firmware page instead.</li>
+        <li><a href="../files/solar-node/Solar_Monitor_Build_Sheet.pdf">Power and radio wiring build sheet (PDF)</a>. That sheet is from November 12, 2026, and names firmware jp.wdt. Use <a href="../firmware.html#jp-lvc5d0-xiao-r">jp.lvc5d0</a> from the firmware page instead.</li>
       </ul>
 
       <h2 id="print">Print the box</h2>
@@ -140,7 +140,7 @@
       <p>Press the Seeed XIAO nRF52840 onto the Wio-SX1262 for XIAO. You do not need to wire the radio pins one by one. The solar path below is the extra wiring.</p>
       <figure class="diagram">
         <img src="../files/solar-node/solar-logging-wiring.svg" width="1000" height="640" alt="Wiring diagram for the Seeed XIAO nRF52840 + Wio-SX1262: 6 volt panel to INA3221 channel 1, to the CN3791 charger, to channel 2 and the batteries, to channel 3 and the Seeed XIAO nRF52840 BAT+ pad. I2C uses D7 for SDA and D6 for SCL. INA3221 A0 is tied to SDA for address 0x42.">
-        <figcaption>Power and I2C wiring from the jp.wdt2 pin assignments on the Seeed XIAO nRF52840 + Wio-SX1262. D7 is SDA, D6 is SCL, address 0x42. <a href="../files/solar-node/solar-logging-wiring.svg">Download the SVG</a>.</figcaption>
+        <figcaption>Power and I2C wiring from the jp.lvc5d0 pin assignments on the Seeed XIAO nRF52840 + Wio-SX1262. D7 is SDA, D6 is SCL, address 0x42. <a href="../files/solar-node/solar-logging-wiring.svg">Download the SVG</a>.</figcaption>
       </figure>
       <ol class="steps">
         <li>On the INA3221, confirm the shunts are marked R100 (0.1 ohm). Move A0 to SDA so the address is 0x42. The board often ships with A0 at ground, which is 0x40, and the firmware will not see it there.</li>
@@ -151,21 +151,21 @@
         <li>Wire INA3221 VS (VCC) to the Seeed XIAO nRF52840 3V3 pad. Wire INA3221 SDA to D7, and SCL to D6, on the Seeed XIAO nRF52840. Do not use D4 or D5 for I2C. Those pins already run the Wio-SX1262.</li>
         <li>On the charger board, confirm with a continuity check that G and B− are common, as this build assumes.</li>
         <li>Fit the PG7 gland and the gasketed SMA bulkhead. Set the two batteries on edge, one in each side pocket. The Seeed stack and the charger sit in the center, with the INA3221 on the ledges over the charger.</li>
-        <li>Lay the silicone cord in the groove, join the ends, and close the lid with the four M3 screws outside the seal. There is no USB opening in the box, so flash jp.wdt2 to the Seeed XIAO nRF52840 before you close it, or plan a way to reach that board later.</li>
+        <li>Lay the silicone cord in the groove, join the ends, and close the lid with the four M3 screws outside the seal. There is no USB opening in the box, so flash jp.lvc5d0 to the Seeed XIAO nRF52840 before you close it, or plan a way to reach that board later.</li>
       </ol>
       <p>The official radio pin map, if you are not using the stacked Wio-SX1262 for XIAO, is on page 2 of the <a href="../files/solar-node/Solar_Monitor_Build_Sheet.pdf">build sheet</a>: D1 DIO1, D2 RESET, D3 BUSY, D4 NSS, D5 RXEN, D8 SCK, D9 MISO, D10 MOSI, plus 3V3 and GND, on the Seeed XIAO nRF52840.</p>
 
       <h2 id="flash">Flash the firmware</h2>
-      <p>Use repeater firmware <strong>v1.18.0-jp.wdt2</strong> for the Seeed XIAO nRF52840 + Wio-SX1262. It is a test build, and it is only for that board. The file and its SHA-256 are on the <a href="../firmware.html#jp-wdt2">firmware page</a>. Do not flash it onto a RAK4631 WisBlock or a Heltec T096.</p>
+      <p>Use repeater firmware <strong>v1.18.0-jp.lvc5d0</strong> for the Seeed XIAO nRF52840 + Wio-SX1262. It is a test build, and it is only for that board. The file and its SHA-256 are on the <a href="../firmware.html#jp-lvc5d0-xiao-r">firmware page</a>. Do not flash it onto a RAK4631 WisBlock or a Heltec T096.</p>
       <ol class="steps">
-        <li>Download the <a href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.wdt2/xiao_nrf52_repeater-v1.18.0-jp.wdt2.uf2">jp.wdt2 UF2 for Seeed XIAO nRF52840 + Wio-SX1262</a>.</li>
+        <li>Download the <a href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.uf2">jp.lvc5d0 UF2 for Seeed XIAO nRF52840 + Wio-SX1262</a>.</li>
         <li>Double-tap the reset button on the Seeed XIAO nRF52840 so it shows up as a drive.</li>
         <li>Copy the UF2 file onto that drive. The Seeed XIAO nRF52840 filesystem is not erased.</li>
       </ol>
 
       <h2 id="setup">First-time setup</h2>
-      <p>Defaults on jp.wdt2 for the Seeed XIAO nRF52840 + Wio-SX1262: repeat is on, the logger is on every 15 minutes with 256 records, and solar is set to auto. The Bluetooth name is <code>RPT-</code> plus the node name. The pairing PIN is <code>123456</code>. After you pair, log in with your admin password before changing settings.</p>
-      <p>You can use the USB serial port at 115200, or the Bluetooth CLI, or One Stop 99.1.7 once the app is installed. Useful commands:</p>
+      <p>Defaults on jp.lvc5d0 for the Seeed XIAO nRF52840 + Wio-SX1262: repeat is on, the logger is on every 15 minutes with 256 records, and solar is set to auto. The Bluetooth name is <code>RPT-</code> plus the node name. The pairing PIN is <code>123456</code>. After you pair, log in with your admin password before changing settings.</p>
+      <p>You can use the USB serial port at 115200, or the Bluetooth CLI, or One Stop 99.1.8 once the app is installed. Useful commands:</p>
       <pre class="commands">ver
 get logger
 set logger on
@@ -178,7 +178,7 @@ logger latest</pre>
 
       <h2 id="logs">View the log in One Stop</h2>
       <ol class="steps">
-        <li>Install <a href="https://github.com/thescrawler/cbhb/releases/download/onestop-v99.1.7/MeshCore-One-Stop-99.1.7.apk">One Stop 99.1.7</a> from the <a href="../meshcore-one-stop.html">app page</a>. It is a test build, and it is signed with a new key, so uninstall an older One Stop first. That clears saved devices, which you will have to add again.</li>
+        <li>Install <a href="https://github.com/thescrawler/cbhb/releases/download/onestop-v99.1.8/MeshCore-One-Stop-99.1.8.apk">One Stop 99.1.8</a> from the <a href="../meshcore-one-stop.html">app page</a>. It is a test build. It installs over 99.1.7. If you are coming from 99.1.6 or earlier, uninstall the old One Stop first. That clears saved devices, which you will have to add again.</li>
         <li>Connect to the radio over Bluetooth, USB, or TCP, and add it in My Devices.</li>
         <li>Open the data log viewer. You can look at the chart, or save the log as a CSV file on the phone.</li>
         <li>From the app you can also turn the logger and solar sampling on or off, when you are logged in.</li>
@@ -209,7 +209,7 @@ logger latest</pre>
             </tr>
             <tr>
               <td>The app cannot find the radio</td>
-              <td>Confirm jp.wdt2 for the Seeed XIAO nRF52840 + Wio-SX1262 is on that board. Pair with PIN 123456. For 99.1.7, uninstall any older One Stop first, then add the device again.</td>
+              <td>Confirm jp.lvc5d0 for the Seeed XIAO nRF52840 + Wio-SX1262 is on that board. Pair with PIN 123456. For 99.1.8, install over 99.1.7, or uninstall 99.1.6 or earlier first and add the device again.</td>
             </tr>
             <tr>
               <td>The log is empty</td>
