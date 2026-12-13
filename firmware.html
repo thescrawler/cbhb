@@ -9,6 +9,30 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
+  <style>
+.download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; align-items: start; }
+.rig { margin-block: 1rem; }
+.download-grid .rig { margin-block: 0; }
+.rig h2:first-child { margin-top: 0; }
+.firmware-board h3 { margin-top: 1.25rem; }
+.download-detail { margin-block: .75rem 1.25rem; border: 1px solid #747474; border-radius: .35rem; padding: .65rem 1rem; }
+.download-detail summary { cursor: pointer; font-weight: 700; }
+.hash { overflow-wrap: anywhere; }
+  </style>
+  <script>
+document.addEventListener("DOMContentLoaded", function(){
+function revealFirmwareBuild() {
+  const target = document.getElementById(location.hash.slice(1));
+  const section = target?.closest('details:not([open])');
+  if (section) {
+    section.open = true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange', revealFirmwareBuild);
+revealFirmwareBuild();
+});
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -40,34 +64,16 @@
       <h1>Firmware</h1>
       <p class="lede">These images are C.B.H.B. builds on top of MeshCore v1.18.0. Use the file named for your board, not a copy sent by someone else, and not a file built for a different board.</p>
       <p><strong>Supported boards.</strong> Seeed XIAO nRF52840 + Wio-SX1262, RAK4631 WisBlock (RAK19003 base), Heltec T096, and Heltec T114. Each file is built for one of those boards, and is labeled with that board’s name.</p>
-      <div class="note">
-        <p><strong class="lead-in">Test builds</strong></p>
-        <p>The current images — repeater and companion <strong>v1.18.0-jp.lvc5</strong> (Heltec T096 and T114), <strong>v1.18.0-jp.lvc5d0</strong> (Seeed XIAO nRF52840 + Wio-SX1262), repeater <strong>v1.18.0-jp.lvc2</strong> (RAK4631 WisBlock), companion+room <strong>v1.18.0-jp.croom2</strong>, and companion+repeat <strong>v1.18.0-jp.crep1</strong> — have not been tested on radio hardware yet. Bench-test on a spare board of the same type first. What changed is on the <a href="release-notes.html">release notes</a> page. The matching Android app is <a href="meshcore-one-stop.html">One Stop 99.1.8</a>.</p>
-      </div>
-
-      <ul class="jump">
-        <li><a href="#jp-lvc5-t096">Repeater jp.lvc5, Heltec T096</a></li>
-        <li><a href="#jp-lvc5-t114-r">Repeater jp.lvc5, Heltec T114</a></li>
-        <li><a href="#jp-lvc5d0-xiao-r">Repeater jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</a></li>
-        <li><a href="#jp-lvc2-rak">Repeater jp.lvc2, RAK4631 WisBlock</a></li>
-        <li><a href="#jp-lvc5-t114-c">Companion jp.lvc5, Heltec T114</a></li>
-        <li><a href="#jp-lvc5d0-xiao-c">Companion jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</a></li>
-        <li><a href="#jp-croom2">Companion+room jp.croom2, RAK4631 WisBlock</a></li>
-        <li><a href="#jp-crep1-t096">Companion+repeat jp.crep1, Heltec T096</a></li>
-        <li><a href="#jp-crep1-rak">Companion+repeat jp.crep1, RAK4631 WisBlock</a></li>
-        <li><a href="#previous-versions">Previous versions</a></li>
-        <li><a href="#flash">Flash notes</a></li>
-        <li><a href="#defaults">Defaults</a></li>
-        <li><a href="#commands">Commands</a></li>
-        <li><a href="#build-guides">Build guides</a></li>
-      </ul>
-      <h2 id="jp-lvc5-t096">Repeater v1.18.0-jp.lvc5, Heltec T096</h2>
+      <div class="note"><p><strong>Start with the board you hold.</strong> Then choose its role: repeater, companion, or a combined build. These are the existing test downloads. No files or versions changed.</p></div>
+      <ul class="jump"><li><a href="#board-t096">Heltec T096</a></li><li><a href="#board-t114">Heltec T114</a></li><li><a href="#board-xiao">Seeed XIAO nRF52840 + Wio-SX1262</a></li><li><a href="#board-rak">RAK4631 WisBlock</a></li><li><a href="#previous-versions">Older builds</a></li><li><a href="#flash">Flash notes</a></li><li><a href="#defaults">Defaults</a></li><li><a href="#commands">Commands</a></li></ul>
+      <section class="card rig firmware-board" id="board-t096"><h2>Heltec T096</h2>
+      <h3 id="jp-lvc5-t096">Repeater v1.18.0-jp.lvc5, Heltec T096</h3>
       <p>For the Heltec T096. This is the current repeater image for that board. It is in the lvc line: watchdog, data logger, solar sampling, and low-voltage cutoff, plus a fix for the dead-battery hang and latch, and USB wake. This is a test build and has not been tested on radio hardware yet.</p>
       <p class="actions">
         <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5/heltec_t096_repeater-v1.18.0-jp.lvc5.uf2">Download v1.18.0-jp.lvc5 UF2, Heltec T096</a>
         <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5/heltec_t096_repeater-v1.18.0-jp.lvc5.zip">Download v1.18.0-jp.lvc5 Bluetooth DFU zip, Heltec T096</a>
       </p>
-      <dl class="facts">
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
         <div>
           <dt>Board</dt>
           <dd>Heltec T096</dd>
@@ -100,14 +106,43 @@
           <dt>DFU zip SHA-256</dt>
           <dd class="sha">1b1d6e99ddb3b7010bf09c1d8cf5af67ad938dabe4b979fc3e73b75b7a13502e</dd>
         </div>
-      </dl>
-      <h2 id="jp-lvc5-t114-r">Repeater v1.18.0-jp.lvc5, Heltec T114</h2>
+      </dl></details>
+      <h3 id="jp-crep1-t096">Companion+repeat v1.18.0-jp.crep1, Heltec T096</h3>
+      <p>For the Heltec T096. This is still the current Camp Mode companion for that board: a BLE companion that can also forward flood traffic when repeat is turned on. This is a test build and has not been tested on radio hardware yet. There is no Bluetooth DFU zip for this image.</p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.crep1/heltec_t096_companion_repeat_ble-v1.18.0-jp.crep1.uf2">Download v1.18.0-jp.crep1 UF2, Heltec T096</a>
+      </p>
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
+        <div>
+          <dt>Board</dt>
+          <dd>Heltec T096</dd>
+        </div>
+        <div>
+          <dt>Version</dt>
+          <dd>v1.18.0-jp.crep1 · test build</dd>
+        </div>
+        <div>
+          <dt>UF2 file</dt>
+          <dd>heltec_t096_companion_repeat_ble-v1.18.0-jp.crep1.uf2</dd>
+        </div>
+        <div>
+          <dt>UF2 size</dt>
+          <dd>862,720 bytes (about 842 KB)</dd>
+        </div>
+        <div>
+          <dt>UF2 SHA-256</dt>
+          <dd class="sha">d847b85196a5f70369ec02926d5f4ecf503c8978999baa6399c3ca32cd6f7fe6</dd>
+        </div>
+      </dl></details>
+      </section>
+      <section class="card rig firmware-board" id="board-t114"><h2>Heltec T114</h2>
+      <h3 id="jp-lvc5-t114-r">Repeater v1.18.0-jp.lvc5, Heltec T114</h3>
       <p>For the Heltec T114. This is the current repeater image for that board, with the same lvc5 fixes as the T096 repeater. This is a test build and has not been tested on radio hardware yet.</p>
       <p class="actions">
         <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5/heltec_t114_repeater-v1.18.0-jp.lvc5.uf2">Download v1.18.0-jp.lvc5 UF2, Heltec T114</a>
         <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5/heltec_t114_repeater-v1.18.0-jp.lvc5.zip">Download v1.18.0-jp.lvc5 Bluetooth DFU zip, Heltec T114</a>
       </p>
-      <dl class="facts">
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
         <div>
           <dt>Board</dt>
           <dd>Heltec T114</dd>
@@ -140,94 +175,14 @@
           <dt>DFU zip SHA-256</dt>
           <dd class="sha">02517aec6979416c59d2151ea3b80872b5f65c48312cd7842a64d5f939ac95d6</dd>
         </div>
-      </dl>
-      <h2 id="jp-lvc5d0-xiao-r">Repeater v1.18.0-jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</h2>
-      <p>For the Seeed XIAO nRF52840 + Wio-SX1262. This is the current repeater image for that board. lvc5d0 is the XIAO build of the lvc5 line: it fixes the dead-battery hang and latch. This is a test build and has not been tested on radio hardware yet.</p>
-      <p class="actions">
-        <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.uf2">Download v1.18.0-jp.lvc5d0 UF2, Seeed XIAO nRF52840 + Wio-SX1262</a>
-        <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.zip">Download v1.18.0-jp.lvc5d0 Bluetooth DFU zip, Seeed XIAO nRF52840 + Wio-SX1262</a>
-      </p>
-      <dl class="facts">
-        <div>
-          <dt>Board</dt>
-          <dd>Seeed XIAO nRF52840 + Wio-SX1262</dd>
-        </div>
-        <div>
-          <dt>Version</dt>
-          <dd>v1.18.0-jp.lvc5d0 · test build</dd>
-        </div>
-        <div>
-          <dt>UF2 file</dt>
-          <dd>xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.uf2</dd>
-        </div>
-        <div>
-          <dt>UF2 size</dt>
-          <dd>756,736 bytes (about 739 KB)</dd>
-        </div>
-        <div>
-          <dt>UF2 SHA-256</dt>
-          <dd class="sha">55ce9af7c1baa558ea356051983dcdd9adddd2c951d8720ff7a3a05bf60ece3f</dd>
-        </div>
-        <div>
-          <dt>DFU zip file</dt>
-          <dd>xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.zip</dd>
-        </div>
-        <div>
-          <dt>DFU zip size</dt>
-          <dd>378,977 bytes (about 370 KB)</dd>
-        </div>
-        <div>
-          <dt>DFU zip SHA-256</dt>
-          <dd class="sha">746f8f442c6f74756bd90155d2bb2a935bd073eb34845a3d05e31d3965cf207a</dd>
-        </div>
-      </dl>
-      <h2 id="jp-lvc2-rak">Repeater v1.18.0-jp.lvc2, RAK4631 WisBlock</h2>
-      <p>For the RAK4631 WisBlock (RAK19003 base). This is the current repeater image for that board. There is no lvc5 build for the RAK4631. lvc2 is the dead-battery brick fix: it restores the boot lock, and it does not write preferences or the data log below 3.70 V. This is a test build and has not been tested on radio hardware yet.</p>
-      <p class="actions">
-        <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc2/rak4631_repeater-v1.18.0-jp.lvc2.uf2">Download v1.18.0-jp.lvc2 UF2, RAK4631 WisBlock (RAK19003 base)</a>
-        <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc2/rak4631_repeater-v1.18.0-jp.lvc2.zip">Download v1.18.0-jp.lvc2 Bluetooth DFU zip, RAK4631 WisBlock (RAK19003 base)</a>
-      </p>
-      <dl class="facts">
-        <div>
-          <dt>Board</dt>
-          <dd>RAK4631 WisBlock (RAK19003 base)</dd>
-        </div>
-        <div>
-          <dt>Version</dt>
-          <dd>v1.18.0-jp.lvc2 · test build</dd>
-        </div>
-        <div>
-          <dt>UF2 file</dt>
-          <dd>rak4631_repeater-v1.18.0-jp.lvc2.uf2</dd>
-        </div>
-        <div>
-          <dt>UF2 size</dt>
-          <dd>919,040 bytes (about 898 KB)</dd>
-        </div>
-        <div>
-          <dt>UF2 SHA-256</dt>
-          <dd class="sha">a0d23bf9ef3117c7dcef667506e87c806970c9f267799aacac4e4e731dafb09e</dd>
-        </div>
-        <div>
-          <dt>DFU zip file</dt>
-          <dd>rak4631_repeater-v1.18.0-jp.lvc2.zip</dd>
-        </div>
-        <div>
-          <dt>DFU zip size</dt>
-          <dd>460,236 bytes (about 449 KB)</dd>
-        </div>
-        <div>
-          <dt>DFU zip SHA-256</dt>
-          <dd class="sha">247952706c81799a39125562245818773a1e96d6771d1a7aa8a8e165b02ce78d</dd>
-        </div>
-      </dl>
-      <h2 id="jp-lvc5-t114-c">Companion v1.18.0-jp.lvc5, Heltec T114</h2>
+      </dl></details>
+      <h3 id="jp-lvc5-t114-c">Companion v1.18.0-jp.lvc5, Heltec T114</h3>
       <p>For the Heltec T114. This is the current BLE companion image for that board, with the lvc5 dead-battery and USB-wake fixes. This is a test build and has not been tested on radio hardware yet.</p>
       <p class="actions">
         <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5/heltec_t114_companion_ble-v1.18.0-jp.lvc5.uf2">Download v1.18.0-jp.lvc5 UF2, Heltec T114</a>
         <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5/heltec_t114_companion_ble-v1.18.0-jp.lvc5.zip">Download v1.18.0-jp.lvc5 Bluetooth DFU zip, Heltec T114</a>
       </p>
-      <dl class="facts">
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
         <div>
           <dt>Board</dt>
           <dd>Heltec T114</dd>
@@ -260,14 +215,56 @@
           <dt>DFU zip SHA-256</dt>
           <dd class="sha">54208768280140303b1efb99463a47fbf82e8d561be171499957d0e5a24739d2</dd>
         </div>
-      </dl>
-      <h2 id="jp-lvc5d0-xiao-c">Companion v1.18.0-jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</h2>
+      </dl></details>
+      </section>
+      <section class="card rig firmware-board" id="board-xiao"><h2>Seeed XIAO nRF52840 + Wio-SX1262</h2>
+      <h3 id="jp-lvc5d0-xiao-r">Repeater v1.18.0-jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</h3>
+      <p>For the Seeed XIAO nRF52840 + Wio-SX1262. This is the current repeater image for that board. lvc5d0 is the XIAO build of the lvc5 line: it fixes the dead-battery hang and latch. This is a test build and has not been tested on radio hardware yet.</p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.uf2">Download v1.18.0-jp.lvc5d0 UF2, Seeed XIAO nRF52840 + Wio-SX1262</a>
+        <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.zip">Download v1.18.0-jp.lvc5d0 Bluetooth DFU zip, Seeed XIAO nRF52840 + Wio-SX1262</a>
+      </p>
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
+        <div>
+          <dt>Board</dt>
+          <dd>Seeed XIAO nRF52840 + Wio-SX1262</dd>
+        </div>
+        <div>
+          <dt>Version</dt>
+          <dd>v1.18.0-jp.lvc5d0 · test build</dd>
+        </div>
+        <div>
+          <dt>UF2 file</dt>
+          <dd>xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.uf2</dd>
+        </div>
+        <div>
+          <dt>UF2 size</dt>
+          <dd>756,736 bytes (about 739 KB)</dd>
+        </div>
+        <div>
+          <dt>UF2 SHA-256</dt>
+          <dd class="sha">55ce9af7c1baa558ea356051983dcdd9adddd2c951d8720ff7a3a05bf60ece3f</dd>
+        </div>
+        <div>
+          <dt>DFU zip file</dt>
+          <dd>xiao_nrf52_repeater-v1.18.0-jp.lvc5d0.zip</dd>
+        </div>
+        <div>
+          <dt>DFU zip size</dt>
+          <dd>378,977 bytes (about 370 KB)</dd>
+        </div>
+        <div>
+          <dt>DFU zip SHA-256</dt>
+          <dd class="sha">746f8f442c6f74756bd90155d2bb2a935bd073eb34845a3d05e31d3965cf207a</dd>
+        </div>
+      </dl></details>
+      <h3 id="jp-lvc5d0-xiao-c">Companion v1.18.0-jp.lvc5d0, Seeed XIAO nRF52840 + Wio-SX1262</h3>
       <p>For the Seeed XIAO nRF52840 + Wio-SX1262. This is the current everyday BLE companion image for that board. For Camp Mode (repeat), keep using the jp.crep1 companion+repeat file, which is still listed under previous versions and in the Camp Mode guide. This is a test build and has not been tested on radio hardware yet.</p>
       <p class="actions">
         <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_companion_ble-v1.18.0-jp.lvc5d0.uf2">Download v1.18.0-jp.lvc5d0 UF2, Seeed XIAO nRF52840 + Wio-SX1262</a>
         <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc5d0/xiao_nrf52_companion_ble-v1.18.0-jp.lvc5d0.zip">Download v1.18.0-jp.lvc5d0 Bluetooth DFU zip, Seeed XIAO nRF52840 + Wio-SX1262</a>
       </p>
-      <dl class="facts">
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
         <div>
           <dt>Board</dt>
           <dd>Seeed XIAO nRF52840 + Wio-SX1262</dd>
@@ -300,13 +297,55 @@
           <dt>DFU zip SHA-256</dt>
           <dd class="sha">f4bd981f198c90bf0275c08772ad01780889f638c23673c260eebf94f20a807c</dd>
         </div>
-      </dl>
-      <h2 id="jp-croom2">Companion+room v1.18.0-jp.croom2, RAK4631 WisBlock</h2>
+      </dl></details>
+      </section>
+      <section class="card rig firmware-board" id="board-rak"><h2>RAK4631 WisBlock</h2>
+      <h3 id="jp-lvc2-rak">Repeater v1.18.0-jp.lvc2, RAK4631 WisBlock</h3>
+      <p>For the RAK4631 WisBlock (RAK19003 base). This is the current repeater image for that board. There is no lvc5 build for the RAK4631. lvc2 is the dead-battery brick fix: it restores the boot lock, and it does not write preferences or the data log below 3.70 V. This is a test build and has not been tested on radio hardware yet.</p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc2/rak4631_repeater-v1.18.0-jp.lvc2.uf2">Download v1.18.0-jp.lvc2 UF2, RAK4631 WisBlock (RAK19003 base)</a>
+        <a class="btn secondary" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.lvc2/rak4631_repeater-v1.18.0-jp.lvc2.zip">Download v1.18.0-jp.lvc2 Bluetooth DFU zip, RAK4631 WisBlock (RAK19003 base)</a>
+      </p>
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
+        <div>
+          <dt>Board</dt>
+          <dd>RAK4631 WisBlock (RAK19003 base)</dd>
+        </div>
+        <div>
+          <dt>Version</dt>
+          <dd>v1.18.0-jp.lvc2 · test build</dd>
+        </div>
+        <div>
+          <dt>UF2 file</dt>
+          <dd>rak4631_repeater-v1.18.0-jp.lvc2.uf2</dd>
+        </div>
+        <div>
+          <dt>UF2 size</dt>
+          <dd>919,040 bytes (about 898 KB)</dd>
+        </div>
+        <div>
+          <dt>UF2 SHA-256</dt>
+          <dd class="sha">a0d23bf9ef3117c7dcef667506e87c806970c9f267799aacac4e4e731dafb09e</dd>
+        </div>
+        <div>
+          <dt>DFU zip file</dt>
+          <dd>rak4631_repeater-v1.18.0-jp.lvc2.zip</dd>
+        </div>
+        <div>
+          <dt>DFU zip size</dt>
+          <dd>460,236 bytes (about 449 KB)</dd>
+        </div>
+        <div>
+          <dt>DFU zip SHA-256</dt>
+          <dd class="sha">247952706c81799a39125562245818773a1e96d6771d1a7aa8a8e165b02ce78d</dd>
+        </div>
+      </dl></details>
+      <h3 id="jp-croom2">Companion+room v1.18.0-jp.croom2, RAK4631 WisBlock</h3>
       <p>For the RAK4631 WisBlock (RAK19003 base). This is a BLE companion with a room server on a second identity. It adds a full settings path for One Stop 99.1.8, both on the local BLE or USB link and over the mesh after a room admin login. The room is off until you turn it on. The low-voltage cutoff is included, and is skipped on USB power. This is a test build and has not been tested on radio hardware yet. There is no Bluetooth DFU zip for this image.</p>
       <p class="actions">
         <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.croom2/rak4631_companion_room_ble-v1.18.0-jp.croom2.uf2">Download v1.18.0-jp.croom2 UF2, RAK4631 WisBlock (RAK19003 base)</a>
       </p>
-      <dl class="facts">
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
         <div>
           <dt>Board</dt>
           <dd>RAK4631 WisBlock (RAK19003 base)</dd>
@@ -327,40 +366,13 @@
           <dt>UF2 SHA-256</dt>
           <dd class="sha">23b357e78a964b7275a40e5bfd93dde2de2a052e9e6d903baea5f1cd748a3950</dd>
         </div>
-      </dl>
-      <h2 id="jp-crep1-t096">Companion+repeat v1.18.0-jp.crep1, Heltec T096</h2>
-      <p>For the Heltec T096. This is still the current Camp Mode companion for that board: a BLE companion that can also forward flood traffic when repeat is turned on. This is a test build and has not been tested on radio hardware yet. There is no Bluetooth DFU zip for this image.</p>
-      <p class="actions">
-        <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.crep1/heltec_t096_companion_repeat_ble-v1.18.0-jp.crep1.uf2">Download v1.18.0-jp.crep1 UF2, Heltec T096</a>
-      </p>
-      <dl class="facts">
-        <div>
-          <dt>Board</dt>
-          <dd>Heltec T096</dd>
-        </div>
-        <div>
-          <dt>Version</dt>
-          <dd>v1.18.0-jp.crep1 · test build</dd>
-        </div>
-        <div>
-          <dt>UF2 file</dt>
-          <dd>heltec_t096_companion_repeat_ble-v1.18.0-jp.crep1.uf2</dd>
-        </div>
-        <div>
-          <dt>UF2 size</dt>
-          <dd>862,720 bytes (about 842 KB)</dd>
-        </div>
-        <div>
-          <dt>UF2 SHA-256</dt>
-          <dd class="sha">d847b85196a5f70369ec02926d5f4ecf503c8978999baa6399c3ca32cd6f7fe6</dd>
-        </div>
-      </dl>
-      <h2 id="jp-crep1-rak">Companion+repeat v1.18.0-jp.crep1, RAK4631 WisBlock</h2>
+      </dl></details>
+      <h3 id="jp-crep1-rak">Companion+repeat v1.18.0-jp.crep1, RAK4631 WisBlock</h3>
       <p>For the RAK4631 WisBlock (RAK19003 base). This is still the current Camp Mode companion for that board. This is a test build and has not been tested on radio hardware yet. There is no Bluetooth DFU zip for this image.</p>
       <p class="actions">
         <a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/fw-v1.18.0-jp.crep1/rak4631_companion_repeat_ble-v1.18.0-jp.crep1.uf2">Download v1.18.0-jp.crep1 UF2, RAK4631 WisBlock (RAK19003 base)</a>
       </p>
-      <dl class="facts">
+      <details class="download-detail"><summary>Filenames, sizes and SHA-256</summary><dl class="facts">
         <div>
           <dt>Board</dt>
           <dd>RAK4631 WisBlock (RAK19003 base)</dd>
@@ -381,8 +393,10 @@
           <dt>UF2 SHA-256</dt>
           <dd class="sha">e9010bbf8fb6e1967bff8d0187ce82d22dd14779df9b7f3688a4e9029f459809</dd>
         </div>
-      </dl>
+      </dl></details>
+      </section>
       <h2 id="previous-versions">Previous versions</h2>
+      <details class="download-detail"><summary>Show previous builds and download links</summary>
       <p>The current firmware plus earlier C.B.H.B. builds are kept for rollback. Use only the file named for your board. These are also test builds, except where an older note says otherwise. All firmware files are also on this project’s <a href="https://github.com/thescrawler/cbhb/releases">cbhb releases</a> page.</p>
       <h2 id="jp-lvc3-t096">Repeater v1.18.0-jp.lvc3, Heltec T096</h2>
       <p>Earlier T096 repeater image, kept for rollback from jp.lvc5. No separate change report was written for this build. This is a test build and has not been tested on radio hardware yet.</p>
@@ -868,6 +882,7 @@
       </dl>
       <p>What changed in each build is on the <a href="release-notes.html">release notes</a> page.</p>
 
+      </details>
       <h2 id="flash">Flash notes</h2>
       <p>Every current image that has a .zip also has a UF2. Use either one, not both at once, and only the files named for your board.</p>
       <ul class="plain">

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HF Modem field test | C.B.H.B.</title>
+  <meta name="description" content="Signed Android APK and WoAD setup for the KX2 and FT-857D.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+.download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; align-items: start; }
+.rig { margin-block: 1rem; }
+.download-grid .rig { margin-block: 0; }
+.rig h2:first-child { margin-top: 0; }
+.firmware-board h3 { margin-top: 1.25rem; }
+.download-detail { margin-block: .75rem 1.25rem; border: 1px solid #747474; border-radius: .35rem; padding: .65rem 1rem; }
+.download-detail summary { cursor: pointer; font-weight: 700; }
+.hash { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <p class="motto-bar">God, Family, Preparedness</p>
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <img src="assets/cbhb-logo.jpg" width="64" height="64" alt="">
+        <span class="brand-text">
+          <span class="brand-name">C.B.H.B.</span>
+          <span class="brand-full">Columbia Basin Honey Badgers</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="become-a-tester.html">Tester</a>
+        <a href="meshcore-one-stop.html">One Stop</a>
+        <a href="firmware.html">Firmware</a>
+        <a href="nodes.html">Nodes</a>
+        <a href="mesh-tools.html">Mesh Tools</a>
+        <a href="guides/index.html">Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+    <article class="prose">
+      <p class="eyebrow">Android • HF Winlink • Field test</p>
+      <h1>CBHB HF Modem</h1>
+      <p class="lede">Run ARDOP and WoAD on the same Android tablet. The modem app handles the radio; WoAD handles the messages. Use an ARDOP gateway or connect directly to a station set up for ARDOP peer-to-peer.</p>
+      <div class="note">
+        <p><strong>Test build, not a finished release.</strong> The signed APK and computer tests passed. USB audio, PTT, and a full on-air exchange on the KX2 and FT-857D still need hardware confirmation. Do not count on this build as your only way to get a message out.</p>
+      </div>
+      <p class="actions"><a class="btn" href="https://github.com/thescrawler/cbhb/releases/download/hf-modem-v1.1.3-test/CBHB_HF_Modem_v1.1.3_TEST.apk">Download Android test APK</a><a class="btn secondary" href="https://woad.sumusltd.com/download/">Get WoAD</a></p>
+      <p><strong>Version 1.1.3-crash-test (build 6)</strong> · 7.36 MB · Android 7.0 or newer · ARM tablet with USB host/OTG. Not for iOS.</p>
+      <details class="download-detail"><summary>APK fingerprint and build notes</summary>
+        <p>Package: <code>org.cbhb.hfmodem</code>. APK SHA-256:</p>
+        <code class="hash">cf3f69c959270090aeaff85c027031eec4d2fa5055bce3f70400cff15ea50637</code>
+        <p>This build fixes a startup crash path, previews USB audio devices, and allows the local connection to WoAD. The ARDOP engine is based on <a href="https://github.com/pflarue/ardop">ardopcf</a> (MIT).</p>
+      </details>
+      <ul class="jump"><li><a href="#tablet">Tablet setup</a></li><li><a href="#kx2">Elecraft KX2</a></li><li><a href="#ft857">Yaesu FT-857D</a></li><li><a href="#woad">WoAD</a></li><li><a href="#test">First test</a></li></ul>
+      <h2 id="tablet">Install on the tablet</h2>
+      <ol>
+        <li>Download the APK above. Open it from Downloads. If Android asks, allow installs from the app opening the file, then turn that permission back off after installation.</li>
+        <li>Install WoAD separately from its official download page. Open WoAD and set your callsign. A Winlink account is needed for normal gateway mail, not for P2P-only use.</li>
+        <li>Use a USB <strong>data</strong> cable or OTG adapter between the tablet and Digirig. Connect the radio cables before opening CBHB HF Modem. Keep the app running after you switch to WoAD.</li>
+      </ol>
+      <div class="download-grid">
+        <section class="card rig" id="kx2">
+          <h2>Elecraft KX2</h2>
+          <ol>
+            <li>Use a KX2-specific Digirig audio/PTT lead set: <strong>PHONES</strong> sends RX audio to the Digirig and <strong>MIC</strong> takes TX audio. Elecraft’s ACC/KXUSB cable is serial, not a USB sound card.</li>
+            <li>Use <strong>DATA A</strong>. Pick <strong>KX2 + Digirig</strong> in the app. For a lead that wires PTT to the MIC jack, start with <strong>Digirig RTS</strong>. Leave radio VOX off for the wired PTT test.</li>
+            <li>If you use <strong>CAT TX; / RX;</strong> instead, use the KX2 ACC serial lead and an RS‑232-configured Digirig. Match the app to the radio’s serial rate (the profile defaults to 38400). No CAT lead is needed for audio-jack RTS PTT.</li>
+          </ol>
+          <p><a href="https://elecraft.com/pages/kx2-fully-portable-transceiver-manuals">Elecraft KX2 manuals</a> · <a href="https://digirig.net/selecting-digirig-configuration/">Digirig serial levels</a></p>
+        </section>
+        <section class="card rig" id="ft857">
+          <h2>Yaesu FT-857 / FT-857D</h2>
+          <ol>
+            <li>Use the FT-857-series Digirig audio lead to the rear <strong>6-pin DATA</strong> jack. For CAT, add the separate rear <strong>CAT/LINEAR</strong> lead and use the Digirig logic-level serial configuration specified for that lead. Do not reuse a KX2 RS‑232 CAT setup.</li>
+            <li>For CAT PTT, set menu <strong>020 CAT/LIN/TUN</strong> to <strong>CAT</strong> and match menu <strong>019 CAT RATE</strong> in the app (4800 is the profile default; 8N2). Select <strong>FT-857D + Digirig</strong> and <strong>CAT PTT</strong>. Use RTS instead only if your DATA cable is wired for it.</li>
+            <li>For HF modem audio through DATA, set <strong>038 DIG MODE</strong> to <strong>USER-U</strong> with no digital shift or display offset for the first test (menus 039 and 036). Use the radio’s <strong>DIG</strong> mode, not PKT.</li>
+          </ol>
+          <div class="note"><p><strong>After tapping Start, set DIG again at the radio.</strong> The app’s FT-857D profile sends a USB mode command when its CAT connection opens. Don’t use the app’s Set USB button for this setup. This manual workaround still needs a bench test. If DIG won’t hold or the radio keys without transmitting modem audio, stop and note what happened.</p></div>
+          <p>Use menu <strong>037 DIG GAIN</strong> to set input gain if needed. The current app profile is named FT-857D; an original FT-857 should be treated as unverified and checked against its own manual.</p>
+          <p><a href="https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-857D_OM_ENG_EH007M108.pdf#page=68">Yaesu FT-857D operating manual</a></p>
+        </section>
+      </div>
+      <h2 id="woad">Set up WoAD</h2>
+      <ol>
+        <li>In CBHB HF Modem, select the radio profile and tap <strong>Start</strong>. Allow USB access when prompted. Confirm the app names the Digirig audio and serial devices and shows a live RX meter. If it’s on the tablet microphone or won’t see the Digirig, stop before transmitting.</li>
+        <li>In WoAD, create an <strong>ARDOP.1</strong> session, type <strong>Outgoing</strong>. Under TNC settings, choose <strong>TCP/IP</strong>, address <code>127.0.0.1</code>, command port <code>8515</code>. WoAD derives data port <code>8516</code>. Leave any separate WoAD PTT disabled. Start the modem before starting the session.</li>
+        <li><strong>For P2P:</strong> Enter the other station’s call and SSID if used, instead of selecting an RMS gateway. Both radios must agree on dial frequency, sideband and ARDOP settings; the other station must already be listening in ARDOP P2P. Queue a short message to that station using WoAD’s peer-to-peer message option.</li>
+        <li><strong>For gateway mail:</strong> Use RMS Channel Selection to pick a currently listed ARDOP gateway and tune to its listed <em>dial</em> frequency. Do not pick a VARA-only entry.</li>
+      </ol>
+      <p><a href="https://woad.sumusltd.com/documentation">WoAD session documentation</a> · <a href="https://winlink.org/WinlinkExpress">Winlink Express</a></p>
+      <h2 id="test">First test</h2>
+      <ol>
+        <li><strong>Receive first.</strong> Confirm USB audio and meter response. For the FT-857D, confirm the display still says DIG after the modem starts.</li>
+        <li><strong>Key into a dummy load.</strong> Start with low RF power and low audio drive. Use the main screen’s <strong>PTT test</strong>; confirm the radio keys and releases promptly. Stop immediately if it stays keyed. A PTT test alone does not prove you are sending modem audio.</li>
+        <li><strong>Exchange one short message.</strong> With a suitable antenna and a licensed operator on an authorized frequency, try one P2P message each way. For the off-grid test, turn off the tablet’s internet connection after installing both apps. Log the radio model, tablet/Android version, whether PTT released, and whether the other station actually got the message.</li>
+      </ol>
+      <p><a href="guides/index.html">Back to guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-motto">God, Family, Preparedness</p>
+      <p>Columbia Basin Honey Badgers · Boardman and Hermiston, Oregon</p>
+      <p><a href="privacy.html">Privacy policy</a> · <a href="release-notes.html">Release notes</a> · <a href="https://github.com/thescrawler">thescrawler on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
